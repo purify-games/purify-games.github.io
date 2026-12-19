@@ -225,7 +225,7 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
 @media (max-width: 900px) {
   .scene-head { grid-template-columns: 1fr; }
   .chase { animation-delay: -11s; }
-  .citro-logo { width: 380px; }
+  .citro-logo { width: 255px; }  /* 5px per logo pixel, so it stays crisp */
   .studio { grid-template-columns: 1fr; }
   .studio img { width: 200px; margin-left: -24px; }
 }
