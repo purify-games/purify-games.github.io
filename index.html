@@ -4,105 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purify Games</title>
-<meta name="description" content="Purify Games is an independent game studio. Play Deep Descent free in your browser, and keep an eye on CitroGang.">
+<meta name="description" content="Purify Games is an independent game studio. Play Deep Descent, and follow CitroGang as we make it.">
 <meta property="og:title" content="Purify Games">
-<meta property="og:description" content="An independent game studio. Play Deep Descent free in your browser. Next up: CitroGang.">
-<meta property="og:image" content="https://purify-games.github.io/assets/logo.png">
+<meta property="og:description" content="An independent game studio. Play Deep Descent. Next up: CitroGang.">
+<meta property="og:image" content="https://purify-games.github.io/assets/deep-descent-cover.png">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#0a1728">
 <link rel="icon" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/Jersey10-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="nav">
-  <a class="brand" href="#top"><img src="assets/icon-64.png" width="28" height="28" alt="">Purify Games</a>
-  <div class="nav-links">
-    <a href="#games">Games</a>
-    <a href="#studio">Studio</a>
-    <a href="#next">Next</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="flake-wrap" aria-hidden="true">
-    <img class="flake" src="assets/logo.png" width="640" height="640" alt="">
-  </div>
-  <h1>Purify <em>Games</em></h1>
-  <p class="lede">An independent studio making small, sharp games you can play free, right in your browser.</p>
-  <a class="cta" href="#games">See our games</a>
+<header class="top">
+  <h1 class="brand"><img src="assets/icon-180.png" width="52" height="52" alt="">Purify Games</h1>
+  <a href="#studio">About the studio</a>
 </header>
 
 <main>
 
-  <section class="section" id="games">
-    <p class="eyebrow">01 · Games</p>
-    <h2>Out now</h2>
-
-    <article class="game">
-      <a class="cover" href="https://purify-games.github.io/deep-descent/">
-        <img src="assets/deep-descent-cover.png" width="630" height="500" alt="Deep Descent: a hero in a miner helmet facing a crowned purple eye boss across five dungeon chapters">
-      </a>
-      <div class="about">
-        <p class="tag">Roguelite dungeon shooter</p>
-        <h3>Deep Descent</h3>
-        <p>Fight down through the Crypt, Forest, Glacier, Forge and Void, room by room. Spend coins on upgrades, risk a curse or two, and beat a boss at the end of every chapter. Every run is a new dungeon; the coins you keep are your score.</p>
-        <ul class="facts">
-          <li>5 chapters, 5 bosses, endless Arcade</li>
-          <li>Daily Descent and Boss Rush</li>
-          <li>Keyboard, gamepad or touch</li>
-        </ul>
-        <div class="buttons">
-          <a class="button" href="https://purify-games.github.io/deep-descent/play/">Play now</a>
-          <a class="button ghost" href="https://purify-games.github.io/deep-descent/">About the game</a>
-          <a class="button ghost" href="https://purify-games.itch.io/deep-descent">itch.io</a>
+  <section class="scene descent" aria-labelledby="dd">
+    <div class="scene-head">
+      <h2 id="dd">Deep Descent</h2>
+      <div>
+        <p>A roguelite dungeon shooter. Clear the room, take the coins, and beat the boss at the bottom of all five chapters.</p>
+        <div class="actions">
+          <a class="play" href="https://purify-games.github.io/deep-descent/play/">Play now</a>
+          <a href="https://purify-games.github.io/deep-descent/">About the game</a>
+          <a href="https://purify-games.itch.io/deep-descent">On itch.io</a>
         </div>
       </div>
-    </article>
-  </section>
-
-  <section class="section studio" id="studio">
-    <p class="eyebrow">02 · Studio</p>
-    <div class="studio-grid">
-      <h2>Clear ideas, <em>made to last.</em></h2>
-      <div class="studio-text">
-        <p>Purify Games is a small independent studio. We make games that are quick to pick up and hard to put down, and we release them free on the web, so anyone can play with one click.</p>
-        <p>We don't ship and forget. Deep Descent launched with a single chapter and has grown, update by update, into five chapters, three modes and a daily challenge, shaped by the people who play it.</p>
-        <dl class="values">
-          <div><dt>Free to play</dt><dd>In the browser, no install.</dd></div>
-          <div><dt>Made in Godot</dt><dd>Open-source engine, all the way down.</dd></div>
-          <div><dt>Always updating</dt><dd>Our games keep growing after launch.</dd></div>
-        </dl>
+    </div>
+    <div class="room" aria-hidden="true">
+      <div class="chase">
+        <i class="boss overlord"></i><i class="boss juggernaut"></i><i class="boss summoner"></i><i class="boss gunner"></i><i class="boss brute"></i>
+        <i class="ember"></i><i class="dasher"></i><i class="archer"></i><i class="slime"></i>
+        <i class="miner"></i>
       </div>
     </div>
   </section>
 
-  <section class="section" id="next">
-    <p class="eyebrow">03 · Next</p>
-    <article class="teaser">
-      <div class="citrus" aria-hidden="true">
-        <span class="slice s1"></span><span class="slice s2"></span><span class="slice s3"></span>
+  <a class="scene citro" href="citrogang/" aria-labelledby="cg cg-more">
+    <div class="scene-head">
+      <h2 id="cg"><img class="citro-logo" src="assets/citrogang/logo.png" width="408" height="56" alt="CitroGang"></h2>
+      <div>
+        <p>The Bully took the last bottle of sitro in the district. Get your friends together and get it back.</p>
+        <p class="more" id="cg-more">Still being made. See screenshots and the dev log</p>
       </div>
-      <div class="teaser-text">
-        <p class="tag">In the works</p>
-        <h3>CitroGang</h3>
-        <p class="tagline">Friendship politics and soft beverages.</p>
-        <p class="soon">More soon. Follow us on itch.io to hear first.</p>
-        <a class="button citro" href="https://purify-games.itch.io/">Follow on itch.io</a>
-      </div>
-    </article>
+    </div>
+    <div class="street" aria-hidden="true">
+      <div class="crew"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </a>
+
+  <section class="scene antarctica" aria-labelledby="pa">
+    <img src="assets/vernadsky.jpg" width="2400" height="1350" loading="lazy" alt="Vernadsky Research Base in Antarctica: low blue buildings and a Ukrainian flag on a snowy shore, seen across dark water">
+    <div class="antarctica-text">
+      <h2 id="pa">Project Antarctica</h2>
+      <p>Too early to show.</p>
+    </div>
+  </section>
+
+  <section class="studio" id="studio" aria-labelledby="st">
+    <img src="assets/logo.png" width="640" height="640" loading="lazy" alt="">
+    <div>
+      <h2 id="st">The studio</h2>
+      <p>Purify Games is a small independent studio. These are the things we hold ourselves to.</p>
+      <dl>
+        <dt>Finish it, then keep going</dt>
+        <dd>A release is where we start listening. Deep Descent came out with one chapter and has grown to five.</dd>
+        <dt>Start over when it isn't good enough</dt>
+        <dd>We threw out all five CitroGang maps because they felt like the same place. The new ones don't.</dd>
+        <dt>Hard, but open to everyone</dt>
+        <dd>We like a real challenge, and we want you to be able to meet it. That means difficulty you can change, flashes you can turn down, and fights you can play with one key.</dd>
+        <dt>No two games alike</dt>
+        <dd>A dungeon, a neighbourhood, a research station. Each game gets its own world, its own look and its own rules.</dd>
+      </dl>
+    </div>
   </section>
 
 </main>
 
 <footer>
-  <img src="assets/icon-64.png" width="40" height="40" alt="">
-  <p><a href="https://purify-games.itch.io/">itch.io</a> · <a href="https://github.com/purify-games">GitHub</a></p>
-  <p class="small">© Purify Games</p>
+  <p><a href="https://purify-games.itch.io/">Follow us on itch.io</a> <a href="https://github.com/purify-games">GitHub</a></p>
+  <p class="credit">Antarctica photo: <a href="https://commons.wikimedia.org/wiki/File:Vernadsky_Research_Base.jpg">Vernadsky Research Base</a> by ravas51, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, resized and cropped.</p>
 </footer>
 
 </body>

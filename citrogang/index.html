@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitroGang, a game in progress by Purify Games</title>
+<meta name="description" content="Screenshots and dev log for CitroGang, a game about a gang of kids getting the last bottle of sitro back from the Bully.">
+<meta property="og:title" content="CitroGang">
+<meta property="og:description" content="One bottle of sitro. One Bully. One crew. Screenshots and dev log.">
+<meta property="og:image" content="https://purify-games.github.io/assets/citrogang/market.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1728">
+<link rel="icon" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../"><img src="../assets/icon-180.png" width="52" height="52" alt="">Purify Games</a>
+  <p>CitroGang is still being made. There's nothing to download yet.</p>
+</header>
+
+<main>
+
+  <section class="scene citro">
+    <div class="scene-head">
+      <h1><img class="citro-logo" src="../assets/citrogang/logo.png" width="408" height="56" alt="CitroGang"></h1>
+      <p>One bottle of citrus soda left in the whole district, and the Bully has it. Sneak through five districts, pick your fights, and time every hit and parry with a single key.</p>
+    </div>
+    <div class="street" aria-hidden="true">
+      <div class="crew"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="scene night" aria-labelledby="crew">
+    <h2 id="crew">The crew</h2>
+    <ul class="lineup">
+      <li><i></i><h3>Citro</h3><p>Belt. Loyal, calculated.</p></li>
+      <li><i></i><h3>Vovk</h3><p>Belt. Charming, calculated.</p></li>
+      <li><i></i><h3>Kaban</h3><p>Chain. Stubborn, reckless.</p></li>
+      <li><i></i><h3>Daryna</h3><p>Brick. Charming, volatile.</p></li>
+      <li><i></i><h3>Mykola</h3><p>Bat. Stubborn, loyal.</p></li>
+      <li><i></i><h3>Bohdan</h3><p>Knuckles. Calculated, stubborn.</p></li>
+      <li><i></i><h3>Oksana</h3><p>Slingshot. Reckless, volatile.</p></li>
+      <li><i></i><h3>Pavlo</h3><p>Bat. Reckless, charming.</p></li>
+    </ul>
+  </section>
+
+  <section class="scene night" aria-labelledby="shots">
+    <h2 id="shots">Screenshots</h2>
+    <div class="shots">
+      <figure class="wide"><img src="../assets/citrogang/fight.webp" width="1280" height="720" alt="A fight: four rivals along the top, four of the crew along the bottom, and a timing ring in the middle"><figcaption>Their turn. Press Space as the ring reaches the gold band to parry.</figcaption></figure>
+      <figure><img src="../assets/citrogang/courtyards.webp" width="960" height="540" alt="Citro between two apartment blocks, with a rival gang around the corner"><figcaption>The Courtyards, with a gang round the corner</figcaption></figure>
+      <figure><img src="../assets/citrogang/market.webp" width="960" height="540" alt="Old town houses with striped awnings on a cobbled street"><figcaption>The Market</figcaption></figure>
+      <figure><img src="../assets/citrogang/factory.webp" width="960" height="540" alt="A brick-red factory hall beside rows of containers"><figcaption>The Factory Blocks</figcaption></figure>
+      <figure><img src="../assets/citrogang/station.webp" width="960" height="540" alt="Trains standing at the platforms of the Old Station"><figcaption>The Old Station</figcaption></figure>
+      <figure class="wide"><img src="../assets/citrogang/shop.webp" width="1280" height="720" alt="Inside a kiosk, with a menu to buy kvass, sweets and energy drinks"><figcaption>The kiosk sells kvass. You can pay for it, or not.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="scene night" aria-labelledby="log">
+    <h2 id="log">Dev log</h2>
+    <div class="log">
+      <article>
+        <time datetime="2026-11-30">30 November 2026</time>
+        <h3>A grittier look</h3>
+        <p>Everyone has been redrawn twice: small on the map, tall in fights and shops. The colours are more washed out, the streets are dirtier, and every screen now uses a pixel font we drew ourselves.</p>
+        <p>Walking is slower, so a gang turning the corner matters more. Shops have stopped selling sitro too. The only bottle is the Bully's.</p>
+        <p>Next we're rewriting the story.</p>
+      </article>
+      <article>
+        <time datetime="2026-11-23">23 November 2026</time>
+        <h3>Shops, and shoplifting</h3>
+        <p>You can walk into shops now, and each kind stocks different things. You can also steal. Get caught and you're banned from that shop for the rest of the district, with the nearest gang chasing you out.</p>
+        <p>You can't run straight to the boss any more: each district has its own story to finish first. If a gang catches you, you can fight, pay, talk or run.</p>
+      </article>
+      <article>
+        <time datetime="2026-11-21">21 November 2026</time>
+        <h3>Five new maps</h3>
+        <p>We put all five districts side by side and saw the same map in five colours. So we threw them out. The Courtyards are now apartment blocks and parks, the Underpass sits below a motorway, and the Old Station has real tracks with trains on them.</p>
+      </article>
+      <article>
+        <time datetime="2026-11-20">20 November 2026</time>
+        <h3>Difficulty that watches your timing</h3>
+        <p>Fights were too hard, then too easy. Now the game measures how close your presses are and moves the difficulty up or down to match. You can still set it yourself.</p>
+      </article>
+      <article>
+        <time datetime="2026-11-19">19 November 2026</time>
+        <h3>Playable from start to finish</h3>
+        <p>The first rough version works: five districts, a crew of eight, and the Bully at the end. Most of the art is coloured boxes.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><a href="../">All our games</a> <a href="https://purify-games.itch.io/">Follow us on itch.io</a></p>
+</footer>
+
+</body>
+</html>
