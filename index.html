@@ -7,16 +7,20 @@
 <meta name="description" content="Purify Games is an independent game studio. Play Deep Descent, and follow CitroGang as we make it.">
 <meta property="og:title" content="Purify Games">
 <meta property="og:description" content="An independent game studio. Play Deep Descent. Next up: CitroGang.">
-<meta property="og:image" content="https://purify-games.github.io/assets/deep-descent-cover.png">
+<meta property="og:image" content="https://purify-games.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://purify-games.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://purify-games.github.io/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a1728">
 <link rel="icon" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="preload" href="assets/Jersey10-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="descent.js" defer></script>
 </head>
 <body>
 
@@ -39,30 +43,46 @@
         </div>
       </div>
     </div>
-    <div class="room" aria-hidden="true">
-      <div class="chase">
+    <div class="room">
+      <div class="chase" aria-hidden="true">
         <i class="boss overlord"></i><i class="boss juggernaut"></i><i class="boss summoner"></i><i class="boss gunner"></i><i class="boss brute"></i>
         <i class="ember"></i><i class="dasher"></i><i class="archer"></i><i class="slime"></i>
         <i class="miner"></i>
       </div>
+      <canvas tabindex="0" role="application" aria-label="A playable dungeon room. Move with the arrow keys, hold Space to shoot, Escape to pause." hidden></canvas>
+      <div class="room-ui" hidden>
+        <p class="room-say">She's done running.</p>
+        <div class="room-buttons">
+          <button class="play room-start" type="button">Fight back</button>
+          <a class="play room-play" href="https://purify-games.github.io/deep-descent/play/" hidden>Play the game</a>
+        </div>
+        <p class="room-hint for-mouse">WASD or arrow keys to move, mouse to aim and shoot. Or hold Space and she aims for you.</p>
+        <p class="room-hint for-touch">Drag to move. She shoots by herself.</p>
+      </div>
+      <p class="room-status unseen" role="status"></p>
     </div>
   </section>
 
   <a class="scene citro" href="citrogang/" aria-labelledby="cg cg-more">
     <div class="scene-head">
-      <h2 id="cg"><img class="citro-logo" src="assets/citrogang/logo.png" width="408" height="56" alt="CitroGang"></h2>
+      <h2 id="cg"><img class="sign" src="assets/citrogang/sign.webp" width="1100" height="527" loading="lazy" alt="CitroGang"></h2>
       <div>
         <p>The Bully took the last bottle of sitro in the district. Get your friends together and get it back.</p>
-        <p class="more" id="cg-more">Still being made. See screenshots and the dev log</p>
+        <p class="more" id="cg-more">Still being made. Walk the district, try a parry, read the dev log</p>
       </div>
     </div>
-    <div class="street" aria-hidden="true">
-      <div class="crew"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="district" aria-hidden="true">
+      <div class="world">
+        <img src="assets/citrogang/back.webp" width="1888" height="1180" loading="lazy" alt="">
+        <div class="walkers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img src="assets/citrogang/front.webp" width="1888" height="1180" loading="lazy" alt="">
+      </div>
+      <div class="rain"></div>
     </div>
   </a>
 
   <section class="scene antarctica" aria-labelledby="pa">
-    <img src="assets/vernadsky.jpg" width="2400" height="1350" loading="lazy" alt="Vernadsky Research Base in Antarctica: low blue buildings and a Ukrainian flag on a snowy shore, seen across dark water">
+    <img src="assets/vernadsky.webp" srcset="assets/vernadsky-1200.webp 1200w, assets/vernadsky.webp 2400w" sizes="(max-width: 700px) 750px, 100vw" width="2400" height="1350" loading="lazy" alt="Vernadsky Research Base in Antarctica: low blue buildings and a Ukrainian flag on a snowy shore, seen across dark water">
     <div class="antarctica-text">
       <h2 id="pa">Project Antarctica</h2>
       <p>Too early to show.</p>
@@ -70,7 +90,7 @@
   </section>
 
   <section class="studio" id="studio" aria-labelledby="st">
-    <img src="assets/logo.png" width="640" height="640" loading="lazy" alt="">
+    <img src="assets/logo.webp" width="640" height="640" loading="lazy" alt="">
     <div>
       <h2 id="st">The studio</h2>
       <p>Purify Games is a small independent studio. These are the things we hold ourselves to.</p>

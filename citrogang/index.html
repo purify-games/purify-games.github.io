@@ -7,15 +7,19 @@
 <meta name="description" content="Screenshots and dev log for CitroGang, a game about a gang of kids getting the last bottle of sitro back from the Bully.">
 <meta property="og:title" content="CitroGang">
 <meta property="og:description" content="One bottle of sitro. One Bully. One crew. Screenshots and dev log.">
-<meta property="og:image" content="https://purify-games.github.io/assets/citrogang/market.webp">
+<meta property="og:image" content="https://purify-games.github.io/assets/citrogang/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://purify-games.github.io/citrogang/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://purify-games.github.io/citrogang/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a1728">
 <link rel="icon" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script src="citrogang.js" defer></script>
 </head>
 <body>
 
@@ -28,11 +32,50 @@
 
   <section class="scene citro">
     <div class="scene-head">
-      <h1><img class="citro-logo" src="../assets/citrogang/logo.png" width="408" height="56" alt="CitroGang"></h1>
+      <h1><img class="sign" src="../assets/citrogang/sign.webp" width="1100" height="527" alt="CitroGang"></h1>
       <p>One bottle of citrus soda left in the whole district, and the Bully has it. Sneak through five districts, pick your fights, and time every hit and parry with a single key.</p>
     </div>
-    <div class="street" aria-hidden="true">
-      <div class="crew"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="map" aria-hidden="true">
+      <div class="world">
+        <img src="../assets/citrogang/back.webp" width="1888" height="1180" alt="">
+        <div class="walkers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img src="../assets/citrogang/front.webp" width="1888" height="1180" alt="">
+      </div>
+      <div class="rain"></div>
+    </div>
+    <fieldset class="places">
+      <legend>The Courtyards, the first district. Drag the map, or go to</legend>
+      <label><input type="radio" name="place" id="at-blocks" checked> The blocks</label>
+      <label><input type="radio" name="place" id="at-kiosk"> Granny's kiosk</label>
+      <label><input type="radio" name="place" id="at-garages"> The garages</label>
+      <label><input type="radio" name="place" id="at-bins"> The bins</label>
+      <label><input type="radio" name="place" id="at-benches"> The benches</label>
+    </fieldset>
+    <div class="place-text" role="status">
+      <p class="at-blocks">The Bully's people want a coin to cross the yard. The kids who won't pay stay in here.</p>
+      <p class="at-kiosk">She wouldn't sell the last bottle for weeks. Then she let Citro have it, and the Bully was waiting on the steps.</p>
+      <p class="at-garages">Shpak collects for the Bully. His lot wear red bandanas and stand round here.</p>
+      <p class="at-bins">Kaban's in the blocks. Usually by the bins.</p>
+      <p class="at-benches">Daryna's by the benches. Don't tell her to calm down.</p>
+    </div>
+  </section>
+
+  <section class="scene night" aria-labelledby="try">
+    <h2 id="try">Try a parry</h2>
+    <div class="try">
+      <div>
+        <p>One of the red bandanas swings. Press Space, click or tap when the white ring reaches the gold band. Green is a block, gold is a perfect parry.</p>
+        <p>Five swings, each quicker than the last, with the same timing as a Normal fight. Every fight in CitroGang is played with one key, like this.</p>
+      </div>
+      <button class="parry" type="button">
+        <i class="citro-stands"></i>
+        <svg viewBox="-84 -84 168 168" aria-hidden="true">
+          <circle class="green" r="26" stroke-width="26"/><circle class="gold" r="26" stroke-width="10"/><circle class="mark" r="26"/><circle class="ring" r="76"/>
+        </svg>
+        <i class="rival-stands"></i>
+        <span class="parry-say" role="status">Press to start</span>
+        <span class="marks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+      </button>
     </div>
   </section>
 
@@ -53,18 +96,23 @@
   <section class="scene night" aria-labelledby="shots">
     <h2 id="shots">Screenshots</h2>
     <div class="shots">
-      <figure class="wide"><img src="../assets/citrogang/fight.webp" width="1280" height="720" alt="A fight: four rivals along the top, four of the crew along the bottom, and a timing ring in the middle"><figcaption>Their turn. Press Space as the ring reaches the gold band to parry.</figcaption></figure>
-      <figure><img src="../assets/citrogang/courtyards.webp" width="960" height="540" alt="Citro between two apartment blocks, with a rival gang around the corner"><figcaption>The Courtyards, with a gang round the corner</figcaption></figure>
-      <figure><img src="../assets/citrogang/market.webp" width="960" height="540" alt="Old town houses with striped awnings on a cobbled street"><figcaption>The Market</figcaption></figure>
-      <figure><img src="../assets/citrogang/factory.webp" width="960" height="540" alt="A brick-red factory hall beside rows of containers"><figcaption>The Factory Blocks</figcaption></figure>
-      <figure><img src="../assets/citrogang/station.webp" width="960" height="540" alt="Trains standing at the platforms of the Old Station"><figcaption>The Old Station</figcaption></figure>
-      <figure class="wide"><img src="../assets/citrogang/shop.webp" width="1280" height="720" alt="Inside a kiosk, with a menu to buy kvass, sweets and energy drinks"><figcaption>The kiosk sells kvass. You can pay for it, or not.</figcaption></figure>
+      <figure class="wide"><img src="../assets/citrogang/park.webp" width="1280" height="720" loading="lazy" alt="A rainy night in the Courtyards, seen from above: a park, a brick boiler house and a block of flats with lit windows. Citro stands on the road"><figcaption>The Courtyards at night</figcaption></figure>
+      <figure><img src="../assets/citrogang/fight.webp" width="1280" height="720" loading="lazy" alt="A fight: four rivals along the top, four of the crew along the bottom, and a timing ring in the middle"><figcaption>Their turn, in a fight</figcaption></figure>
+      <figure><img src="../assets/citrogang/shop.webp" width="1280" height="720" loading="lazy" alt="Inside a kiosk, with a menu to buy kvass, sweets and energy drinks"><figcaption>The kiosk sells kvass. You can pay for it, or not.</figcaption></figure>
     </div>
   </section>
 
   <section class="scene night" aria-labelledby="log">
     <h2 id="log">Dev log</h2>
     <div class="log">
+      <article>
+        <time datetime="2026-12-19">19 December 2026</time>
+        <h3>The Courtyards, in the rain</h3>
+        <p>We've remade the first district by hand: every block, garage and swing, seen from above at an angle, at night, in the rain. If a building hides you, it fades. The other four districts still have the old, flat look.</p>
+        <p>Your friends ask for help now, three at a time, and you can only pick one. The other two go home, and they don't forget it.</p>
+        <p>The game also saves by itself, so you can stop halfway through a district.</p>
+        <figure><img src="../assets/citrogang/courtyards.webp" width="960" height="540" loading="lazy" alt="The old Courtyards, flat, with Citro between two apartment blocks"><figcaption>The same district in November</figcaption></figure>
+      </article>
       <article>
         <time datetime="2026-11-30">30 November 2026</time>
         <h3>A grittier look</h3>
@@ -82,6 +130,11 @@
         <time datetime="2026-11-21">21 November 2026</time>
         <h3>Five new maps</h3>
         <p>We put all five districts side by side and saw the same map in five colours. So we threw them out. The Courtyards are now apartment blocks and parks, the Underpass sits below a motorway, and the Old Station has real tracks with trains on them.</p>
+        <div class="trio">
+          <figure><img src="../assets/citrogang/market.webp" width="960" height="540" loading="lazy" alt="Old town houses with striped awnings on a cobbled street"><figcaption>The Market</figcaption></figure>
+          <figure><img src="../assets/citrogang/factory.webp" width="960" height="540" loading="lazy" alt="A brick-red factory hall beside rows of containers"><figcaption>The Factory Blocks</figcaption></figure>
+          <figure><img src="../assets/citrogang/station.webp" width="960" height="540" loading="lazy" alt="Trains standing at the platforms of the Old Station"><figcaption>The Old Station</figcaption></figure>
+        </div>
       </article>
       <article>
         <time datetime="2026-11-20">20 November 2026</time>
