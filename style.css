@@ -18,8 +18,6 @@
   font-display: swap;
 }
 
-@view-transition { navigation: auto; }  /* the sign carries over between the two pages */
-
 :root {
   --ice-night: #0a1728;
   --frost: #d6e7fa;
@@ -53,56 +51,89 @@ a { color: inherit; text-underline-offset: 4px; }
 /* --- the frame ------------------------------------------------------------- */
 
 .top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 32px;
-  padding: 14px var(--pad);
-}
-.brand {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-decoration: none;
+  gap: 8px clamp(16px, 2.4vw, 34px);
+  padding: 12px var(--pad);
+  background: linear-gradient(#060c17d0, #060c1700);
+  transition: translate 0.35s, opacity 0.35s;
 }
+.playing .top { translate: 0 -100%; opacity: 0; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 24px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-decoration: none; }
+.top nav { display: flex; gap: inherit; }
+.top nav a { padding: 8px 0; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.top .play { padding: 3px 18px 8px; font-size: 26px; box-shadow: inset 0 -4px 0 var(--coin-dark); }
 
-main { display: grid; gap: var(--gutter); padding: 0 var(--gutter); }
+.pin { position: relative; height: 100vh; overflow: hidden; }
+.pin canvas, .pin > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+canvas { visibility: hidden; }
+.live canvas, .room canvas { visibility: visible; }
+.moving .live > .pin { position: sticky; top: 0; }
 .scene { position: relative; min-width: 0; overflow: hidden; }
 .scene :focus-visible, a.scene:focus-visible { outline-color: var(--coin); }
-a.scene:focus-visible { outline-offset: -6px; }
 
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 40px;
-  padding: 32px var(--pad) 40px;
-}
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding: 32px var(--pad) 40px; }
 footer p:first-child { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; }
 .credit { font-size: 15px; }
+
+/* --- loading: a snowflake, then through it (js/launch.js) ------------------------- */
+
+.loader { display: none; }
+.loading .loader, .launching .loader { display: grid; place-content: center; position: fixed; z-index: 20; inset: 0; background: #000; }
+.launching .loader { background: none; pointer-events: none; }
+.loader svg { width: 132px; fill: #fff; animation: turn 2.6s linear infinite; }
+.loader canvas { visibility: visible; position: absolute; inset: 0; width: 100%; height: 100%; }
+.calm .loader svg { animation: none; }
+.calm.launching .loader { background: #000; animation: leave 0.4s forwards; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes leave { to { opacity: 0; } }
+
+/* --- the opening: a snowflake over the name, and the way in --------------------- */
+
+.fall { position: relative; }
+.moving:not(.calm) .fall:not(.flat) { height: 560vh; }
+.stop { position: absolute; top: 0; }
+.moving:not(.calm) .fall:not(.flat) .stop { top: 124vh; }
+.shaft { image-rendering: pixelated; }
+.flake { cursor: pointer; }
+.opening { position: absolute; inset: 0 0 42%; display: grid; place-content: center; justify-items: center; }
+.opening img { width: min(30vh, 50vw); }
+.opening h1 { font-size: clamp(48px, 8vw, 120px); line-height: 1; letter-spacing: -0.045em; }
+.live .opening { clip-path: inset(50%); }  /* the same words are in the sky, behind the ice */
+.cue { position: absolute; inset: auto 0 max(4vh, 24px); text-align: center; font-size: 20px; pointer-events: none; }
+
+.floors { position: absolute; inset: auto var(--pad) max(6vh, 32px); margin: 0; padding: 0; list-style: none; color: #fff; }
+.live .floors li { position: absolute; bottom: 0; left: 0; opacity: 0; }
+.floors b { display: block; font: 400 clamp(84px, 17vw, 260px)/0.72 "Jersey 10", monospace; text-shadow: 0 0.035em 0 #000c, 0 0 0.3em #000b; }
+.floors span { display: block; margin-top: 0.9em; font-size: 22px; font-weight: 700; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.floors li:nth-child(1) b { color: #aeb9dc; } .floors li:nth-child(2) b { color: #7ac75a; } .floors li:nth-child(3) b { color: #8ff4ff; }
+.floors li:nth-child(4) b { color: #ff8a2b; } .floors li:nth-child(5) b { color: #b78bff; }
+:not(.live) > .pin .floors, .calm .floors, .calm .cue, :not(.live) > .pin .cue { display: none; }
+:not(.live) > .pin .dd { inset: auto 0 0; }
 
 /* --- each game: its title and a few words, over one wide scene --------------- */
 
 .scene-head {
   display: grid;
-  grid-template-columns: clamp(260px, 38vw, 612px) minmax(0, 1fr);
+  grid-template-columns: clamp(260px, 46vw, 760px) minmax(0, 1fr);
   align-items: center;
   gap: 20px clamp(32px, 6vw, 96px);
   padding: clamp(32px, 5vw, 64px) var(--pad);
 }
 .scene-head p { max-width: 54ch; font-size: 20px; }
-.room { position: relative; height: calc(var(--px) * 128); image-rendering: pixelated; }
+.scene-head .play { text-shadow: none; }
+.pin .scene-head { position: absolute; inset: auto 0 0; padding-top: 140px; text-shadow: 0 1px 10px #000a; }
+.fall .scene-head { background: linear-gradient(#06060a00, #06060ae0 45%); }
+.actions span { font-weight: 700; }
 
 /* --- Deep Descent: everything in the dungeon is after her -------------------- */
 
-.descent { background: var(--night); color: #e6e1d6; }
-.descent h1, .descent h2 {
-  font: 400 clamp(60px, 8vw, 128px)/0.8 "Jersey 10", monospace;
+.dd h2 {
+  font: 400 clamp(72px, 10.5vw, 176px)/0.8 "Jersey 10", monospace;
   white-space: nowrap;
   color: var(--coin);
   text-shadow: 0 0.04em 0 var(--coin-dark);
@@ -122,54 +153,16 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weigh
 .play:hover { background: #ffd877; }
 .play:active { padding: 10px 28px 8px; box-shadow: inset 0 4px 0 var(--coin-dark); }
 
-.room { background: url("assets/deep-descent/crypt.png") 0 0 / calc(var(--px) * 640) 100%; }
-.chase {
-  position: absolute;
-  left: 0;
-  bottom: calc(var(--px) * 28);
-  display: flex;
-  align-items: end;
-  gap: calc(var(--px) * 7);
-  width: max-content;
-  animation: chase 34s -17s linear infinite;
-}
-@keyframes chase { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
-.chase i {
-  --w: calc(var(--px) * 16);
-  display: block;
-  width: var(--w);
-  height: var(--w);
-  background-size: auto 100%;
-  animation: step4 0.6s steps(4) infinite;
-}
-.chase .boss { --w: calc(var(--px) * 32); }
-.chase .miner {
-  height: calc(var(--px) * 20);
-  margin-left: calc(var(--px) * 22);
-  background-image: url("assets/deep-descent/hero.png");
-  background-size: calc(var(--w) * 6) auto;
-  animation: step6 0.6s steps(6) infinite;
-}
-@keyframes step4 { to { background-position-x: calc(var(--w) * -4); } }
-@keyframes step6 { to { background-position-x: calc(var(--w) * -6); } }
-.slime { background-image: url("assets/deep-descent/slime.png"); }
-.archer { background-image: url("assets/deep-descent/archer.png"); }
-.dasher { background-image: url("assets/deep-descent/dasher.png"); }
-.ember { background-image: url("assets/deep-descent/ember.png"); }
-.brute { background-image: url("assets/deep-descent/brute.png"); }
-.gunner { background-image: url("assets/deep-descent/gunner.png"); }
-.summoner { background-image: url("assets/deep-descent/summoner.png"); }
-.juggernaut { background-image: url("assets/deep-descent/juggernaut.png"); }
-.overlord { background-image: url("assets/deep-descent/overlord.png"); }
-
 /* the room you can play: descent.js draws on the canvas, one pixel per game pixel */
-.playing .chase { display: none; }
-.room canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+html:not(.moving) .room { display: none; }
+.room { position: relative; height: 100vh; overflow: hidden; background: #08060e; color: #e6e1d6; }
+.room canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.playing .room canvas { touch-action: none; cursor: crosshair; }
 .room canvas:focus-visible { outline: none; }  /* it only has focus while you're playing, and it pauses when it loses it */
 .room-ui {
   z-index: 1;
   position: absolute;
-  top: calc(var(--px) * 18);
+  top: 16vh;
   left: 50%;
   translate: -50%;
   width: min(480px, 100% - 32px);
@@ -185,9 +178,6 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weigh
 @media (pointer: coarse) { .for-touch { display: block; } .for-mouse { display: none; } }
 
 /* Christmas, on the game's own dates */
-.xmas .chase .miner { background-image: url("assets/deep-descent/hero-xmas.png"); }
-.xmas .dasher { background-image: url("assets/deep-descent/dasher-xmas.png"); }
-.xmas .summoner { background-image: url("assets/deep-descent/claus.png"); }
 .xmas .room::after {
   content: "";
   position: absolute;
@@ -202,64 +192,29 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weigh
 
 /* --- CitroGang: the sign over the Courtyards at night ------------------------- */
 
-.citro { display: block; background: var(--night); color: #e6e1d6; text-decoration: none; }
-.sign { width: 100%; max-width: 500px; view-transition-name: sign; }
-.citro .scene-head { position: relative; z-index: 1; pointer-events: none; }
-.scene-head .more { margin-top: 12px; color: var(--sitro); font-size: 18px; text-decoration: underline; text-underline-offset: 4px; }
-a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
+.storm { background: var(--night); color: #e6e1d6; }
+.moving:not(.calm) .storm:not(.flat) { height: 620vh; }
+.storm .scene-head { background: linear-gradient(#10101400, #101014d9 55%); }
+.still { position: absolute; top: 50%; left: 50%; width: max(100vw, 160vh); translate: -50% -50%; aspect-ratio: 8 / 5; }
+.still img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sign { width: 100%; max-width: 700px; filter: brightness(calc(1 + var(--flash, 0) * 0.5)) drop-shadow(0 0 34px #ff5a2866); }
+.live .sign { animation: neon 9s linear infinite; }
+/* a tired tube: mostly on */
+@keyframes neon { 0%, 61%, 62.2%, 63.4%, 64.4%, 100% { opacity: 1; } 61.4%, 62%, 63.6%, 64% { opacity: 0.45; } }
+.sour { background: var(--sitro); }
+.says p { position: absolute; left: var(--pad); bottom: max(9vh, 40px); max-width: min(23ch, 100% - 2 * var(--pad)); font-size: clamp(28px, 3.7vw, 56px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 22px #000, 0 0 6px #000; opacity: 0; }
+.says a { color: var(--sitro); }
+:not(.live) > .pin .says, .calm .says { display: none; }
 
-/* The district is baked at the game's size and shown at twice that. --fx and --fy are the
-   point of the picture, in its own pixels, that sits in the middle of the frame. */
-.district, .map { position: relative; overflow: hidden; }
-.district { height: 880px; margin-top: -110px; }
-.world {
-  --fx: 812;
-  --fy: 382;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 3776px;
-  height: 2360px;
-  transform: translate(calc(var(--fx) * -2px), calc(var(--fy) * -2px));
-  image-rendering: pixelated;
-}
-.world img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; user-select: none; -webkit-user-drag: none; }
-
-/* the crew walks the long street between the two layers, so the buildings in front hide them */
-.walkers i {
-  position: absolute;
-  top: calc(-52px * 2);
-  left: calc(-22px * 2);
-  width: 88px;
-  height: 120px;
-  background: url("assets/citrogang/crew-walk.png") 0 calc(var(--who) * -120px) / 352px auto;
-  animation: street 60s linear calc(-24s + var(--who) * 1.7s) infinite, stride 0.7s steps(4) infinite;
-}
-@keyframes street {
-  from { transform: translate(730px, 848px); opacity: 0; }
-  2% { opacity: 1; }
-  98% { opacity: 1; }
-  to { transform: translate(3002px, 1984px); opacity: 0; }
-}
-@keyframes stride { to { background-position-x: -352px; } }
-/* one row or column of the crew sheets per person */
+/* one per person in the crew's sheet */
 :nth-child(1) { --who: 0; } :nth-child(2) { --who: 1; } :nth-child(3) { --who: 2; } :nth-child(4) { --who: 3; }
 :nth-child(5) { --who: 4; } :nth-child(6) { --who: 5; } :nth-child(7) { --who: 6; } :nth-child(8) { --who: 7; }
 
-.rain {
-  position: absolute;
-  inset: -1200px -400px 0 0;
-  pointer-events: none;
-  background: url("assets/citrogang/rain.png") 0 0 / 400px;
-  image-rendering: pixelated;
-  animation: rain 2.4s linear infinite;
-}
-@keyframes rain { to { transform: translate(-400px, 1200px); } }
-
 /* --- Project Antarctica: just the place ------------------------------------- */
 
-.antarctica img { width: 100%; height: clamp(420px, 56vw, 820px); object-fit: cover; object-position: 60% 60%; }
-.antarctica-text { position: absolute; inset: 0 0 auto; padding: clamp(24px, 4vw, 52px) var(--pad) clamp(60px, 9vw, 130px); color: #fff; background: linear-gradient(#0a1728d9, #0a1728a6 60%, #0a172800); }
+.moving:not(.calm) .antarctica:not(.flat) { height: 260vh; }
+.antarctica .pin img { object-position: 60% 60%; }
+.antarctica-text { position: absolute; inset: 0 0 auto; padding: 104px var(--pad) clamp(60px, 9vw, 130px); color: #fff; background: linear-gradient(#0a1728c0, #0a172870 60%, #0a172800); }
 .antarctica h2 { font-size: clamp(40px, 7vw, 108px); line-height: 0.95; letter-spacing: -0.04em; }
 .antarctica p { margin-top: 12px; font-size: 20px; }
 
@@ -267,11 +222,17 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
 
 .studio {
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 58ch);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 58ch);
   align-items: center;
   gap: 24px clamp(32px, 7vw, 112px);
   padding: clamp(40px, 6vw, 88px) var(--pad);
 }
+.grower { position: relative; align-self: stretch; min-height: 420px; }
+.grower img { position: absolute; inset: 0; margin: auto; }
+.live .grower img { display: none; }
+.own { position: sticky; top: 12vh; display: block; width: 100%; height: min(76vh, 720px); cursor: pointer; mask: radial-gradient(closest-side, #000 72%, transparent); }
+.another { position: absolute; left: 50%; bottom: 0; translate: -50%; padding: 10px 20px 11px; border: 0; background: #17304f; color: var(--frost); font: 700 18px/1.3 "Atkinson Hyperlegible", system-ui, sans-serif; cursor: pointer; }
+.another:hover { background: #21436c; }
 .studio h2 { color: #fff; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.02em; }
 .studio p { margin-top: 14px; font-size: 20px; }
 .studio dl { margin: 0; }
@@ -281,41 +242,43 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
 /* --- the CitroGang page ----------------------------------------------------- */
 
 .night { padding: clamp(36px, 5vw, 72px) var(--pad); background: var(--night); color: #e6e1d6; }
+.night { scroll-margin-top: 48px; }
+.arena { scroll-margin-top: 0; }
 .night h2 { margin-bottom: 28px; color: var(--sitro); font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.02em; }
 .night h3 { font-size: 22px; line-height: 1.25; }
 
-.map { height: clamp(420px, 62vh, 680px); cursor: grab; touch-action: pan-y; }
+.map { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; overflow: hidden; background: var(--night); color: #e6e1d6; cursor: grab; touch-action: pan-y; }
 .map:active { cursor: grabbing; }
-.map .world { transition: transform 1.1s cubic-bezier(0.3, 0, 0.1, 1); }
-:has(#at-blocks:checked) > .map .world { --fx: 640; --fy: 440; }
-:has(#at-kiosk:checked) > .map .world { --fx: 1540; --fy: 735; }
-:has(#at-garages:checked) > .map .world { --fx: 1320; --fy: 610; }
-:has(#at-bins:checked) > .map .world { --fx: 800; --fy: 590; }
-:has(#at-benches:checked) > .map .world { --fx: 1070; --fy: 530; }
-.places { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 24px var(--pad) 0; border: 0; }
+.map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-head { position: relative; width: min(620px, 100%); padding: 96px var(--pad) 40px; background: linear-gradient(90deg, #101014c0 35%, #10101400); text-shadow: 0 0 5px #000, 0 1px 14px #000; pointer-events: none; }
+.map-head p { margin-top: 20px; font-size: 20px; }
+.map-foot { position: relative; padding-top: 70px; background: linear-gradient(#10101400, #101014e6 45%, var(--night)); }
+.places { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 var(--pad); border: 0; }
 .places legend { float: left; width: 100%; padding: 0; font-weight: 700; }
 .places label { position: relative; padding: 7px 16px 8px; background: #26262d; cursor: pointer; }
 .places input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .places label:hover { background: #34343d; }
 .places label:has(:checked) { background: var(--sitro); color: #1d1405; }
 .places label:has(:focus-visible) { outline: 3px solid var(--frost); outline-offset: 3px; }
-.place-text { min-height: 5.5em; padding: 16px var(--pad) 32px; font-size: 20px; }
+.place-text { min-height: 5em; padding: 16px var(--pad) 28px; font-size: 20px; }
 .place-text p { display: none; max-width: 60ch; }
-:has(#at-blocks:checked) > .place-text .at-blocks, :has(#at-kiosk:checked) > .place-text .at-kiosk, :has(#at-garages:checked) > .place-text .at-garages,
+:has(> .places #at-blocks:checked) > .place-text .at-blocks, :has(#at-kiosk:checked) > .place-text .at-kiosk, :has(#at-garages:checked) > .place-text .at-garages,
 :has(#at-bins:checked) > .place-text .at-bins, :has(#at-benches:checked) > .place-text .at-benches { display: block; }
 
-.try { display: grid; grid-template-columns: minmax(0, 44ch) minmax(0, 720px); align-items: start; gap: 28px clamp(32px, 6vw, 96px); }
+.arena { display: grid; align-items: center; min-height: 100vh; background: radial-gradient(60vw 60vh at 68% 50%, #3b2c17, #1a1613 55%, var(--night)); }
+.impact { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; visibility: visible; pointer-events: none; }
+.try { display: grid; grid-template-columns: minmax(0, 36ch) minmax(0, 1fr); align-items: center; gap: 28px clamp(32px, 5vw, 80px); }
+.night .try h2 { font-size: clamp(48px, 7vw, 108px); line-height: 0.95; letter-spacing: -0.04em; }
 .try p + p { margin-top: 14px; }
 .parry {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 300px) 1fr;
+  grid-template-columns: 1fr minmax(0, min(440px, 56vh)) 1fr;
   align-items: center;
   justify-items: center;
   gap: 4px 0;
   padding: 16px 12px 22px;
   border: 0;
-  border-top: 4px solid var(--sitro);
-  background: #1b1b21;
+  background: none;
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -323,15 +286,15 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
   user-select: none;
   -webkit-user-select: none;
 }
-.parry i { width: 88px; height: 120px; background: url("assets/citrogang/duel.png") 0 0 / 176px; image-rendering: pixelated; }
-.parry .rival-stands { background-position-x: -88px; }
+.parry i { width: 220px; height: 300px; margin: 0 -40px; background: url("assets/citrogang/duel.png") 0 0 / 440px; image-rendering: pixelated; filter: drop-shadow(0 0 26px #ffb45a55); }
+.parry .rival-stands { background-position-x: -220px; }
 .parry svg { width: 100%; }
 .parry circle { fill: none; }
 .green { stroke: #5fae68; opacity: 0.55; }
 .gold { stroke: var(--sitro); }
 .mark { stroke: #e6e1d6; stroke-width: 0.8; }
 .ring { stroke: #fff; stroke-width: 3; }
-.parry-say { grid-column: 1 / -1; font-size: 20px; font-weight: 700; }
+.parry-say { grid-column: 1 / -1; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.01em; font-weight: 700; }
 .marks { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 8px; }
 .marks b { width: 16px; height: 16px; background: #3a3a43; }
 .marks .perfect { background: var(--sitro); }
@@ -344,16 +307,14 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
 .parry[data-result="perfect"] .rival-stands { animation: knock 0.25s steps(3) reverse; }
 @keyframes knock { 40% { transform: translate(-10px, -4px); } }
 
-.lineup { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
-.lineup i {
-  display: block;
-  width: 88px;
-  height: 120px;
-  margin: 0 0 8px -18px;
-  background: url("assets/citrogang/crew.png") calc(var(--col) * -88px) 0 / 704px auto;
-  image-rendering: pixelated;
-}
-.lineup li { --col: var(--who); }
+/* the crew under the street lamps: the one you point at steps into the light */
+.street { padding-bottom: 0; background: linear-gradient(#101014, #171722 62%, #20222f 62.1%, #14151d); }
+.lineup { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0 calc(-0.5 * var(--pad)); padding: 0; list-style: none; }
+.lineup li { --col: var(--who); position: relative; padding: 20px 8px 40px; text-align: center; background: radial-gradient(50% 34px at 50% 292px, #ffb45a38, #0000); transition: background-color 0.2s; }
+.lineup i { display: block; width: 176px; height: 240px; margin: 30px 0 34px 50%; translate: -50%; background: url("assets/citrogang/crew.png") calc(var(--col) * -176px) 0 / 1408px auto; image-rendering: pixelated; filter: brightness(0.62); transition: translate 0.25s, filter 0.25s; pointer-events: none; }
+.lineup:not(:hover) i { filter: brightness(0.95); }
+.lineup li:hover i { translate: -50% -14px; filter: brightness(1.35) drop-shadow(0 0 22px #ffb45a99); }
+.lineup li:hover h3 { color: var(--sitro); }
 .lineup p { font-size: 16px; line-height: 1.4; color: #b5b0a6; }
 
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--gutter); max-width: 1280px; }
@@ -369,17 +330,21 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
 .log figure { margin-top: 8px; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
+.lost { display: grid; place-content: center; justify-items: start; gap: 22px; min-height: 100vh; padding: 0 var(--pad); background: radial-gradient(circle, #08060ec4 10vw, #08060ee0 34vw, #08060e 60vw), url("assets/deep-descent/tiles.png") -256px 0 / 320px; image-rendering: pixelated; color: #e6e1d6; }
+.lost h1 { font: 400 clamp(72px, 13vw, 200px)/0.8 "Jersey 10", monospace; color: var(--coin); text-shadow: 0 0.04em 0 var(--coin-dark); }
+
 /* --- smaller screens -------------------------------------------------------- */
 
 @media (max-width: 900px) {
   .scene-head { grid-template-columns: 1fr; }
-  .chase { animation-delay: -11s; }
   .sign { width: min(100%, 360px); }
-  .district { height: 620px; margin-top: 0; }
-  .district .world { --fx: 690; --fy: 480; }
   .try { grid-template-columns: 1fr; }
+  .lineup { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .studio { grid-template-columns: 1fr; }
-  .studio img { width: 200px; margin-left: -24px; }
+  .grower { min-height: 0; height: 420px; }
+  .own { position: static; height: 370px; }
+  .scene-head h1, .scene-head h2 { margin-top: 0; }
+  .top nav { display: none; }
 }
 @media (max-width: 700px) {
   :root { --px: 3px; }
@@ -388,14 +353,13 @@ a.citro:hover .more { color: #ffd58a; text-decoration-thickness: 3px; }
   .log article > :not(time) { grid-column: auto; }
   .room-say { font-size: 26px; }
   .trio { grid-template-columns: 1fr; }
-  .parry { grid-template-columns: 60px minmax(0, 1fr) 60px; }
-  .parry i { margin: 0 -14px; }
+  .parry { grid-template-columns: 50px minmax(0, 1fr) 50px; padding-inline: 0; }
+  .parry i { width: 132px; height: 180px; margin: 0 -40px; background-size: 264px; }
+  .parry .rival-stands { background-position-x: -132px; }
+  .lineup { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  .chase, .chase i, .chase .miner, .walkers i, .rain, .xmas .room::after, .parry i { animation: none !important; }
-  .map .world { transition: none; }
-  .walkers i { transform: translate(calc(1200px + var(--who) * 90px), calc(1083px + var(--who) * 45px)); }
-  .chase { left: auto; right: var(--pad); }
+  .lineup i { transition: none; }
+  .sign, .xmas .room::after, .parry i { animation: none !important; }
 }
