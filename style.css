@@ -1,6 +1,7 @@
 /* Purify Games. A night-ice frame, lit by the snowflake, around scenes
    built from each game's own sprites. The frame stays quiet. */
 
+@font-face { font-family: "Balsamiq Sans"; font-weight: 700; font-display: swap; src: url("assets/fonts/balsamiq-700.woff2") format("woff2"); }
 @font-face {
   font-family: "Jersey 10";
   src: url("assets/fonts/jersey10.woff2") format("woff2");
@@ -24,7 +25,7 @@
   --coin: #f2c14e;
   --coin-dark: #a8761c;
   --coin-ink: #2a1a02;
-  --night: #101014;       /* CitroGang's own menu background */
+  --night: #0f111b;       /* CitroGang's own menu background */
   --sitro: #e0aa4e;       /* and its gold */
   --gutter: clamp(8px, 1.2vw, 16px);
   --pad: clamp(20px, 4vw, 56px);
@@ -194,8 +195,8 @@ html:not(.moving) .room { display: none; }
 
 .storm { background: var(--night); color: #e6e1d6; }
 .moving:not(.calm) .storm:not(.flat) { height: 620vh; }
-.storm .scene-head { background: linear-gradient(#10101400, #101014d9 55%); }
-.still { position: absolute; top: 50%; left: 50%; width: max(100vw, 160vh); translate: -50% -50%; aspect-ratio: 8 / 5; }
+.storm .scene-head { background: linear-gradient(#0f111b00, #0f111bd9 55%); }
+.still { position: absolute; top: 50%; left: 50%; width: max(100vw, 157vh); translate: -50% -50%; aspect-ratio: 113 / 72; }
 .still img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sign { width: 100%; max-width: 700px; filter: brightness(calc(1 + var(--flash, 0) * 0.5)) drop-shadow(0 0 34px #ff5a2866); }
 .live .sign { animation: neon 9s linear infinite; }
@@ -246,33 +247,45 @@ html:not(.moving) .room { display: none; }
 .arena { scroll-margin-top: 0; }
 .night h2 { margin-bottom: 28px; color: var(--sitro); font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.02em; }
 .night h3 { font-size: 22px; line-height: 1.25; }
+/* the game's own lettering */
+.says, .night :is(h2, h3), .places, .parry-say { font-family: "Balsamiq Sans", "Atkinson Hyperlegible", system-ui, sans-serif; font-weight: 700; }
 
 .map { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; overflow: hidden; background: var(--night); color: #e6e1d6; cursor: grab; touch-action: pan-y; }
 .map:active { cursor: grabbing; }
 .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-head { position: relative; width: min(620px, 100%); padding: 96px var(--pad) 40px; background: linear-gradient(90deg, #101014c0 35%, #10101400); text-shadow: 0 0 5px #000, 0 1px 14px #000; pointer-events: none; }
+.map-head { position: relative; width: min(620px, 100%); padding: 96px var(--pad) 40px; background: radial-gradient(farthest-side at 20% 45%, #0f111bd0 40%, #0f111b00); text-shadow: 0 0 5px #000, 0 1px 14px #000; pointer-events: none; }
 .map-head p { margin-top: 20px; font-size: 20px; }
-.map-foot { position: relative; padding-top: 70px; background: linear-gradient(#10101400, #101014e6 45%, var(--night)); }
+.map-foot { position: relative; padding-top: 70px; background: linear-gradient(#0f111b00, #0f111be6 45%, var(--night)); }
 .places { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 var(--pad); border: 0; }
 .places legend { float: left; width: 100%; padding: 0; font-weight: 700; }
-.places label { position: relative; padding: 7px 16px 8px; background: #26262d; cursor: pointer; }
+.places label { position: relative; padding: 7px 16px 8px; background: #232a3b; cursor: pointer; }
 .places input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.places label:hover { background: #34343d; }
+.places label:hover { background: #33405a; }
 .places label:has(:checked) { background: var(--sitro); color: #1d1405; }
 .places label:has(:focus-visible) { outline: 3px solid var(--frost); outline-offset: 3px; }
 .place-text { min-height: 5em; padding: 16px var(--pad) 28px; font-size: 20px; }
 .place-text p { display: none; max-width: 60ch; }
-:has(> .places #at-blocks:checked) > .place-text .at-blocks, :has(#at-kiosk:checked) > .place-text .at-kiosk, :has(#at-garages:checked) > .place-text .at-garages,
+:has(> .places #at-blocks:checked) > .place-text .at-blocks, :has(#at-shop:checked) > .place-text .at-shop, :has(#at-garages:checked) > .place-text .at-garages,
 :has(#at-bins:checked) > .place-text .at-bins, :has(#at-benches:checked) > .place-text .at-benches { display: block; }
 
-.arena { display: grid; align-items: center; min-height: 100vh; background: radial-gradient(60vw 60vh at 68% 50%, #3b2c17, #1a1613 55%, var(--night)); }
+.arena { display: grid; align-items: center; min-height: 100vh; overflow: hidden; background: var(--night); }
+/* the game's own places to fight, one for each enemy, with the light behind the ring */
+.stages { position: absolute; inset: 0; }
+.stages i { position: absolute; inset: 0 -36% 0 0; background: center 78% / cover; opacity: 0; transition: opacity 0.6s; }
+.stages .here { opacity: 1; }
+.stages :nth-child(1) { background-image: url("assets/citrogang/stage-yard.webp"); }
+.stages :nth-child(2) { background-image: url("assets/citrogang/stage-market.webp"); }
+.stages :nth-child(3) { background-image: url("assets/citrogang/stage-underpass.webp"); }
+.stages :nth-child(4) { background-image: url("assets/citrogang/stage-factory.webp"); }
+.stages :nth-child(5) { background-image: url("assets/citrogang/stage-station.webp"); }
+.stages::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0f111b 14%, #0f111bc0 38%, #0f111b00 60%), linear-gradient(#0f111b 0, #0f111b00 16% 84%, #0f111b); }
 .impact { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; visibility: visible; pointer-events: none; }
-.try { display: grid; grid-template-columns: minmax(0, 36ch) minmax(0, 1fr); align-items: center; gap: 28px clamp(32px, 5vw, 80px); }
+.try { position: relative; display: grid; grid-template-columns: minmax(0, 36ch) minmax(0, 1fr); align-items: center; gap: 28px clamp(32px, 5vw, 80px); }
 .night .try h2 { font-size: clamp(48px, 7vw, 108px); line-height: 0.95; letter-spacing: -0.04em; }
 .try p + p { margin-top: 14px; }
 .parry {
   display: grid;
-  grid-template-columns: 1fr minmax(0, min(440px, 56vh)) 1fr;
+  grid-template-columns: 1fr minmax(0, min(440px, 56vh, 31vw)) 1fr;
   align-items: center;
   justify-items: center;
   gap: 4px 0;
@@ -286,34 +299,42 @@ html:not(.moving) .room { display: none; }
   user-select: none;
   -webkit-user-select: none;
 }
-.parry i { width: 220px; height: 300px; margin: 0 -40px; background: url("assets/citrogang/duel.png") 0 0 / 440px; image-rendering: pixelated; filter: drop-shadow(0 0 26px #ffb45a55); }
-.parry .rival-stands { background-position-x: -220px; }
-.parry svg { width: 100%; }
-.parry circle { fill: none; }
+/* each stands on a point: the sheets are all different sizes, the feet are what lines up */
+.parry i { --s: min(1.12px, 0.078vw); align-self: end; position: relative; width: 0; height: calc(290 * var(--s)); }
+.parry .rival-stands { transform: scaleX(-1); }
+.parry span[style] { position: absolute; left: calc(var(--x) * -1 * var(--s)); bottom: calc(var(--y) * -1 * var(--s)); width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); background-size: calc(var(--cols) * 100%) auto; }
+
+.parry svg { width: 100%; overflow: visible; }
+.parry .green, .parry .gold, .parry .mark { fill: none; }
 .green { stroke: #5fae68; opacity: 0.55; }
 .gold { stroke: var(--sitro); }
 .mark { stroke: #e6e1d6; stroke-width: 0.8; }
-.ring { stroke: #fff; stroke-width: 3; }
-.parry-say { grid-column: 1 / -1; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.01em; font-weight: 700; }
+.shade { fill: #0f111b; opacity: 0.55; }
+.green-bar { fill: #5fae68; opacity: 0.55; }
+.gold-bar { fill: var(--sitro); }
+.mover { color: #fff; }
+.mover .solid { fill: currentColor; stroke: #0f111b; stroke-width: 2.5; stroke-linejoin: round; }
+.mover .blade { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; }
+.mover .trail { fill: currentColor; opacity: 0.22; }
+.mover .mark { stroke: #0f111b; stroke-width: 1.6; }
+.parry-say { grid-column: 1 / -1; text-shadow: 0 0 6px #0f111b, 0 2px 14px #0f111b; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.01em; font-weight: 700; }
 .marks { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 8px; }
-.marks b { width: 16px; height: 16px; background: #3a3a43; }
+.marks b { width: 16px; height: 16px; background: #3a4560; }
 .marks .perfect { background: var(--sitro); }
 .marks .blocked { background: #5fae68; }
 .marks .hit { background: #d9534a; }
 .parry[data-result="perfect"] .parry-say { color: var(--sitro); }
 .parry[data-result="blocked"] .parry-say { color: #7fcf88; }
 .parry[data-result="hit"] .parry-say { color: #ff8d84; }
-.parry[data-result="hit"] .citro-stands { animation: knock 0.25s steps(3); }
-.parry[data-result="perfect"] .rival-stands { animation: knock 0.25s steps(3) reverse; }
-@keyframes knock { 40% { transform: translate(-10px, -4px); } }
 
 /* the crew under the street lamps: the one you point at steps into the light */
-.street { padding-bottom: 0; background: linear-gradient(#101014, #171722 62%, #20222f 62.1%, #14151d); }
+.street { padding-bottom: 0; background: linear-gradient(#0f111b, #1a2130 62%, #28334a 62.1%, #141826); }
 .lineup { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0 calc(-0.5 * var(--pad)); padding: 0; list-style: none; }
 .lineup li { --col: var(--who); position: relative; padding: 20px 8px 40px; text-align: center; background: radial-gradient(50% 34px at 50% 292px, #ffb45a38, #0000); transition: background-color 0.2s; }
-.lineup i { display: block; width: 176px; height: 240px; margin: 30px 0 34px 50%; translate: -50%; background: url("assets/citrogang/crew.png") calc(var(--col) * -176px) 0 / 1408px auto; image-rendering: pixelated; filter: brightness(0.62); transition: translate 0.25s, filter 0.25s; pointer-events: none; }
+.lineup i { display: block; width: 204px; height: 241px; margin: 24px 0 30px 50%; translate: calc(-50% - 8px); background: url("assets/citrogang/crew.webp") 0 calc(var(--col) / 7 * 100%) / 1200% auto; filter: brightness(0.6); transition: translate 0.25s, filter 0.25s; pointer-events: none; animation: breathe 2s calc(var(--col) * -0.37s) steps(12, jump-none) infinite; }
+@keyframes breathe { to { background-position-x: 100%; } }
 .lineup:not(:hover) i { filter: brightness(0.95); }
-.lineup li:hover i { translate: -50% -14px; filter: brightness(1.35) drop-shadow(0 0 22px #ffb45a99); }
+.lineup li:hover i { translate: calc(-50% - 8px) -12px; filter: brightness(1.12) drop-shadow(0 0 22px #ffb45a99); }
 .lineup li:hover h3 { color: var(--sitro); }
 .lineup p { font-size: 16px; line-height: 1.4; color: #b5b0a6; }
 
@@ -329,6 +350,7 @@ html:not(.moving) .room { display: none; }
 .log article > :not(time) { grid-column: 2; }
 .log figure { margin-top: 8px; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pair { grid-template-columns: 1fr 1fr; }
 
 .lost { display: grid; place-content: center; justify-items: start; gap: 22px; min-height: 100vh; padding: 0 var(--pad); background: radial-gradient(circle, #08060ec4 10vw, #08060ee0 34vw, #08060e 60vw), url("assets/deep-descent/tiles.png") -256px 0 / 320px; image-rendering: pixelated; color: #e6e1d6; }
 .lost h1 { font: 400 clamp(72px, 13vw, 200px)/0.8 "Jersey 10", monospace; color: var(--coin); text-shadow: 0 0.04em 0 var(--coin-dark); }
@@ -339,6 +361,8 @@ html:not(.moving) .room { display: none; }
   .scene-head { grid-template-columns: 1fr; }
   .sign { width: min(100%, 360px); }
   .try { grid-template-columns: 1fr; }
+  .stages i { inset: 0 -60%; }
+  .stages::after { background: linear-gradient(#0f111b 12%, #0f111bb0 45%, #0f111b30 65%, #0f111b); }
   .lineup { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .studio { grid-template-columns: 1fr; }
   .grower { min-height: 0; height: 420px; }
@@ -352,14 +376,15 @@ html:not(.moving) .room { display: none; }
   .log time { grid-row: auto; }
   .log article > :not(time) { grid-column: auto; }
   .room-say { font-size: 26px; }
-  .trio { grid-template-columns: 1fr; }
-  .parry { grid-template-columns: 50px minmax(0, 1fr) 50px; padding-inline: 0; }
-  .parry i { width: 132px; height: 180px; margin: 0 -40px; background-size: 264px; }
-  .parry .rival-stands { background-position-x: -132px; }
-  .lineup { grid-template-columns: 1fr 1fr; }
+  .trio:not(.pair) { grid-template-columns: 1fr; }
+  .parry { grid-template-columns: 76px minmax(0, 1fr) 76px; padding-inline: 0; }
+  .parry i { --s: 0.48px; }
+  .parry-say { min-height: 2.7em; font-size: 22px; line-height: 1.35; }
+  .lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lineup i { transition: none; }
-  .sign, .xmas .room::after, .parry i { animation: none !important; }
+  .lineup i { transition: none; animation: none; }
+  .stages i { transition: none; }
+  .sign, .xmas .room::after { animation: none !important; }
 }

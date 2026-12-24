@@ -72,11 +72,11 @@ const storm = $(".storm");
 const over = () => begin(storm, async () => {
   const yard = await makeDistrict($(".yard")), sign = $(".storm .sign"), says = [...document.querySelectorAll(".says p")], head = $(".storm .scene-head");
   // where the camera is, how close, and which line goes with it
-  const STOPS = [[0, 1010, 560, 0.95], [0.16, 960, 540, 1.1], [0.36, 690, 480, 2.4], [0.5, 760, 560, 2.4], [0.66, 1310, 640, 2.4], [0.82, 1545, 735, 3], [1, 1545, 735, 3.4]];
+  const STOPS = [[0, 1700, 1080, 0.5], [0.16, 1660, 1040, 0.6], [0.36, 1420, 900, 1.15], [0.5, 1440, 960, 1.2], [0.66, 2330, 1180, 1.2], [0.82, 1060, 1150, 1.45], [1, 1060, 1150, 1.6]];
   scene(storm, f => {
     const i = Math.max(1, STOPS.findIndex(s => s[0] >= f.p)), a = STOPS[i - 1], b = STOPS[i], k = smooth(a[0], b[0], f.p);
     const small = innerWidth < 700 ? 0.72 : Math.max(1, innerWidth / 1500);
-    const flash = yard.draw(f, mix(a[1], b[1], k), mix(a[2], b[2], k), a[3] * (b[3] / a[3]) ** k * small);
+    const flash = yard.draw(f, mix(a[1], b[1], k) + (small < 1 ? 70 : 0), mix(a[2], b[2], k), a[3] * (b[3] / a[3]) ** k * small);
     sign.style.setProperty("--flash", flash.toFixed(2));
     if (calm) return;
     fade(head, 1 - smooth(0.14, 0.22, f.p));

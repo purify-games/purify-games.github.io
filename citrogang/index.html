@@ -45,8 +45,8 @@
 
   <section class="map" aria-label="The Courtyards">
     <div class="still" aria-hidden="true">
-      <img src="../assets/citrogang/back.webp" width="1888" height="1180" alt="">
-      <img src="../assets/citrogang/front.webp" width="1888" height="1180" alt="">
+      <img src="../assets/citrogang/back.webp" width="3390" height="2160" alt="">
+      <img src="../assets/citrogang/front.webp" width="3390" height="2160" alt="">
     </div>
     <canvas class="yard" aria-hidden="true"></canvas>
     <div class="map-head">
@@ -58,35 +58,36 @@
     <fieldset class="places">
       <legend>The Courtyards, the first district. Drag the map, or go to</legend>
       <label><input type="radio" name="place" id="at-blocks" checked> The blocks</label>
-      <label><input type="radio" name="place" id="at-kiosk"> Granny's kiosk</label>
+      <label><input type="radio" name="place" id="at-shop"> Granny's shop</label>
       <label><input type="radio" name="place" id="at-garages"> The garages</label>
       <label><input type="radio" name="place" id="at-bins"> The bins</label>
       <label><input type="radio" name="place" id="at-benches"> The benches</label>
     </fieldset>
     <div class="place-text" role="status">
       <p class="at-blocks">The Bully's people want a coin to cross the yard. The kids who won't pay stay in here.</p>
-      <p class="at-kiosk">She wouldn't sell the last bottle for weeks. Then she let Citro have it, and the Bully was waiting on the steps.</p>
+      <p class="at-shop">Granny wouldn't sell the last bottle for weeks. Then she let Citro have it, and the Bully was waiting on the steps.</p>
       <p class="at-garages">Shpak collects for the Bully. His lot wear red bandanas and stand round here.</p>
       <p class="at-bins">Kaban's in the blocks. Usually by the bins.</p>
-      <p class="at-benches">Daryna's by the benches. Don't tell her to calm down.</p>
+      <p class="at-benches">Daryna's by the benches. Don't tell her to calm down. The orange cat is Smailik.</p>
     </div>
     </div>
   </section>
 
   <section class="scene night arena" id="parry" aria-labelledby="try">
+    <div class="stages" aria-hidden="true"><i class="here"></i><i></i><i></i><i></i><i></i></div>
     <canvas class="impact" aria-hidden="true"></canvas>
     <div class="try">
       <div>
         <h2 id="try">Try a parry</h2>
-        <p>One of the red bandanas swings. Press Space, click or tap when the white ring reaches the gold band. Green is a block, gold is a perfect parry.</p>
-        <p>Five swings, each quicker than the last, with the same timing as a Normal fight. Every fight in CitroGang is played with one key, like this.</p>
+        <p>Five of the Bully's lot take a swing at Citro, each in their own way. Press Space, click or tap when it reaches the gold. Green is a block, gold is a perfect parry.</p>
+        <p>Tank is the slowest and Razor the quickest, with the same timing as a Normal fight. Every fight in CitroGang is played with one key, like this.</p>
       </div>
       <button class="parry" type="button">
-        <i class="citro-stands"></i>
+        <i class="citro-stands"><span></span></i>
         <svg viewBox="-84 -84 168 168" aria-hidden="true">
-          <circle class="green" r="26" stroke-width="26"/><circle class="gold" r="26" stroke-width="10"/><circle class="mark" r="26"/><circle class="ring" r="76"/>
+          <circle class="shade" r="80"/><g class="bands"></g><g class="mover"></g>
         </svg>
-        <i class="rival-stands"></i>
+        <i class="rival-stands"><span></span></i>
         <span class="parry-say" role="status">Press to start</span>
         <span class="marks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
       </button>
@@ -110,15 +111,35 @@
   <section class="scene night" id="shots" aria-labelledby="the-shots">
     <h2 id="the-shots">Screenshots</h2>
     <div class="shots">
-      <figure class="wide"><img src="../assets/citrogang/park.webp" width="1280" height="720" loading="lazy" alt="A rainy night in the Courtyards, seen from above: a park, a brick boiler house and a block of flats with lit windows. Citro stands on the road"><figcaption>The Courtyards at night</figcaption></figure>
-      <figure><img src="../assets/citrogang/fight.webp" width="1280" height="720" loading="lazy" alt="A fight: four rivals along the top, four of the crew along the bottom, and a timing ring in the middle"><figcaption>Their turn, in a fight</figcaption></figure>
-      <figure><img src="../assets/citrogang/shop.webp" width="1280" height="720" loading="lazy" alt="Inside a kiosk, with a menu to buy kvass, sweets and energy drinks"><figcaption>The kiosk sells kvass. You can pay for it, or not.</figcaption></figure>
+      <figure class="wide"><img src="../assets/citrogang/street.webp" width="1600" height="900" loading="lazy" alt="A wet crossroads at night, seen from above: a pharmacy, a brick boiler house, a bus stop and fir trees. Citro and three friends stand on the road, and a gang waits by a street lamp"><figcaption>The crossroads. The gang by the lamp hasn't seen you yet.</figcaption></figure>
+      <figure><img src="../assets/citrogang/fight.webp" width="1600" height="900" loading="lazy" alt="A fight under a street lamp: Vovk faces Dart, with a timing ring between them"><figcaption>Dart's turn, in a fight</figcaption></figure>
+      <figure><img src="../assets/citrogang/shop.webp" width="1600" height="900" loading="lazy" alt="Inside Granny's shop: Citro by the fridges with a kvass, and Granny at the till"><figcaption>Granny's shop. Pay at the till, or don't.</figcaption></figure>
+      <figure><img src="../assets/citrogang/map.webp" width="1600" height="900" loading="lazy" alt="A map of the Courtyards drawn in pencil on squared paper, with a yellow note that says what to do"><figcaption>The map</figcaption></figure>
+      <figure><img src="../assets/citrogang/socks.webp" width="1600" height="900" loading="lazy" alt="A small game at a stall: a boy in a green hat wants green socks, and there are four colours to choose from"><figcaption>Kaban's uncle needs someone to mind the sock stall</figcaption></figure>
     </div>
   </section>
 
   <section class="scene night" id="log" aria-labelledby="the-log">
     <h2 id="the-log">Dev log</h2>
     <div class="log">
+      <article>
+        <time datetime="2026-12-24">24 December 2026</time>
+        <h3>Everything redrawn in ink</h3>
+        <p>The pixel art is going. The crew, the Bully and his eight fighters are drawn in heavy ink now, and they all move: they swing, block, flinch and sit down when they've had enough.</p>
+        <p>The Courtyards have been laid out again and painted to match. The yard is smaller, with a park and a pond, and you can walk into Citro's house, the shop, the pharmacy, Kaban's flat, a garage and the cellar.</p>
+        <p>Your friends' errands aren't all talking and fighting any more. You mind a sock stall, follow paw prints, swap your way to a bike chain and carry a crate of pickles without breaking the jars. There's also a cat to catch.</p>
+        <div class="trio pair">
+          <figure><img src="../assets/citrogang/park.webp" width="1280" height="720" loading="lazy" alt="The Courtyards in pixel art, five days earlier"><figcaption>The Courtyards on 19 December</figcaption></figure>
+          <figure><img src="../assets/citrogang/cat.webp" width="1600" height="900" loading="lazy" alt="The yard in ink: blocks of flats, bare trees and a football pitch, with an orange cat running across it"><figcaption>And now, with Smailik on the pitch</figcaption></figure>
+        </div>
+        <p>Every district has its own place to fight in, each at its own hour. Walking round the other four is still in the old style.</p>
+        <div class="trio pair">
+          <figure><img src="../assets/citrogang/stage-market.webp" width="1600" height="900" loading="lazy" alt="Market stalls with striped awnings under a pink evening sky"><figcaption>The Market, at sunset</figcaption></figure>
+          <figure><img src="../assets/citrogang/stage-underpass.webp" width="1600" height="900" loading="lazy" alt="A concrete underpass lit by a cold green tube"><figcaption>The Underpass</figcaption></figure>
+          <figure><img src="../assets/citrogang/stage-factory.webp" width="1600" height="900" loading="lazy" alt="A factory gate with the sun coming up behind it"><figcaption>The Factory Blocks, at dawn</figcaption></figure>
+          <figure><img src="../assets/citrogang/stage-station.webp" width="1600" height="900" loading="lazy" alt="A railway platform by moonlight, with a train's lit windows"><figcaption>The Old Station, by moonlight</figcaption></figure>
+        </div>
+      </article>
       <article>
         <time datetime="2026-12-19">19 December 2026</time>
         <h3>The Courtyards, in the rain</h3>
